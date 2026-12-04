@@ -125,16 +125,18 @@ router.get("/api/status-page/:slug/manifest.json", cache("1440 minutes"), async 
             return;
         }
 
-        // Response
+        const icon = statusPage.getIcon();
+        const isDefaultIcon = icon === "/icon.svg";
+
         response.json({
             name: statusPage.title,
             start_url: withBasePath("/status/" + statusPage.slug),
             display: "standalone",
             icons: [
                 {
-                    src: withBasePath(statusPage.icon),
-                    sizes: "128x128",
-                    type: "image/png",
+                    src: withBasePath(icon),
+                    sizes: isDefaultIcon ? "any" : "128x128",
+                    type: isDefaultIcon ? "image/svg+xml" : "image/png",
                 },
             ],
         });
