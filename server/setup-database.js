@@ -1,3 +1,4 @@
+const { withBasePath } = require("../config/base-path");
 const express = require("express");
 const { log } = require("../src/util");
 const expressStaticGzip = require("express-static-gzip");
@@ -146,7 +147,7 @@ class SetupDatabase {
             });
 
             app.get("/", async (request, response) => {
-                response.redirect("/setup-database");
+                response.redirect(withBasePath("/setup-database"));
             });
 
             app.get("/api/entry-page", async (request, response) => {

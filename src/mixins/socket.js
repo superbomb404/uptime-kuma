@@ -88,17 +88,13 @@ export default {
                 return;
             }
 
-            // No need to connect to the socket.io for status page
-            if (!bypass && location.pathname) {
-                for (let page of noSocketIOPages) {
-                    if (location.pathname.match(page)) {
-                        return;
-                    }
-                }
-            }
+            const basePath = import.meta.env.BASE_URL;
+            const pathname = location.pathname.startsWith(basePath)
+                ? "/" + location.pathname.slice(basePath.length)
+                : location.pathname;
 
-            // Also don't need to connect to the socket.io for setup database page
-            if (location.pathname === "/setup-database") {
+            // Public pages and database setup don't need a socket connection.
+            if (pathname === "/setup-database" || (!bypass && noSocketIOPages.some(page => page.test(pathname)))) {
                 return;
             }
 
@@ -117,7 +113,7 @@ export default {
                 url = undefined;
             }
 
-            socket = io(url);
+            socket = io(url, { path: url ? "/socket.io" : basePath + "socket.io" });
 
             socket.on("info", (info) => {
                 this.info = info;

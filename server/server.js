@@ -208,6 +208,7 @@ const apicache = require("./utils/response-cache");
 const { resetChrome } = require("./monitor-types/real-browser-monitor-type");
 const { EmbeddedMariaDB } = require("./embedded-mariadb");
 const { SetupDatabase } = require("./setup-database");
+const { withBasePath } = require("../config/base-path");
 const { chartSocketHandler } = require("./socket-handlers/chart-socket-handler");
 
 app.use(express.json());
@@ -279,9 +280,9 @@ let needSetup = false;
             let slug = StatusPage.domainMappingList[hostname];
             await StatusPage.handleStatusPageResponse(response, server.indexHTML, slug);
         } else if (uptimeKumaEntryPage && uptimeKumaEntryPage.startsWith("statusPage-")) {
-            response.redirect("/status/" + uptimeKumaEntryPage.replace("statusPage-", ""));
+            response.redirect(withBasePath("/status/" + uptimeKumaEntryPage.replace("statusPage-", "")));
         } else {
-            response.redirect("/dashboard");
+            response.redirect(withBasePath("/dashboard"));
         }
     });
 

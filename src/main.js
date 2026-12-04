@@ -30,6 +30,7 @@ const app = createApp({
     data() {
         return {
             appName: appName,
+            defaultIconURL: import.meta.env.BASE_URL + "icon.svg",
         };
     },
     render: () => h(App),
@@ -47,7 +48,8 @@ app.mount("#app");
 // Service Worker
 // Mainly for Webpush notification
 if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/serviceWorker.js", { scope: "/" }).catch((error) => {
+    const scope = import.meta.env.BASE_URL;
+    navigator.serviceWorker.register(scope + "serviceWorker.js", { scope }).catch((error) => {
         console.error("Service worker registration failed:", error);
     });
 }

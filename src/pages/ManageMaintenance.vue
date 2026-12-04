@@ -155,7 +155,7 @@ export default {
          */
         icon(icon) {
             if (icon === "/icon.svg") {
-                return icon;
+                return this.$root.defaultIconURL;
             } else {
                 return getResBaseURL() + icon;
             }

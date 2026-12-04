@@ -45,7 +45,7 @@ class SimpleMigrationServer {
                 <head><title>Uptime Kuma Migration</title></head>
                 <body>
                     Migration is in progress, it may take some time. You can check the progress in the console, or
-                    <a href="/migrate-status" target="_blank">click here to check</a>.
+                    <a href="migrate-status" target="_blank">click here to check</a>.
                 </body>
                 </html>
             `);

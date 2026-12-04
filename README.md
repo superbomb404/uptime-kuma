@@ -106,6 +106,12 @@ pm2 monit
 pm2 startup && pm2 save
 ```
 
+### Hosting under a reverse proxy subpath
+
+In this fork, build and run with the same `UPTIME_KUMA_BASE_PATH` (for example, `/uptime/`). Use `npm ci` and `UPTIME_KUMA_BASE_PATH=/uptime/ npm run build` to build from source. Set the same variable when running `node server/server.js`.
+
+Forward requests from `location ^~ /uptime/` to `proxy_pass http://127.0.0.1:3001/;`. The trailing slash strips the public prefix before handing requests to Kuma. Preserve the original Host header and allow WebSocket upgrades on this location. Set the public URL in Kuma's settings to the full HTTPS URL including the prefix.
+
 ### Advanced Installation
 
 If you need more options or need to browse via a reverse proxy, please read:

@@ -82,7 +82,7 @@ export function getResBaseURL() {
     } else if (env === "development" || localStorage.dev === "dev") {
         return location.protocol + "//" + location.hostname + ":3001";
     } else {
-        return "";
+        return import.meta.env.BASE_URL.slice(0, -1);
     }
 }
 

@@ -2,6 +2,7 @@ let express = require("express");
 const apicache = require("../utils/response-cache");
 const { UptimeKumaServer } = require("../uptime-kuma-server");
 const StatusPage = require("../model/status_page");
+const { withBasePath } = require("../../config/base-path");
 const { allowDevAllOrigin, sendHttpError } = require("../util-server");
 const { R } = require("redbean-node");
 const { badgeConstants } = require("../../src/util");
@@ -127,11 +128,11 @@ router.get("/api/status-page/:slug/manifest.json", cache("1440 minutes"), async 
         // Response
         response.json({
             name: statusPage.title,
-            start_url: "/status/" + statusPage.slug,
+            start_url: withBasePath("/status/" + statusPage.slug),
             display: "standalone",
             icons: [
                 {
-                    src: statusPage.icon,
+                    src: withBasePath(statusPage.icon),
                     sizes: "128x128",
                     type: "image/png",
                 },

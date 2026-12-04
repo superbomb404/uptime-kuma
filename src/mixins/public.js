@@ -1,14 +1,7 @@
 import axios from "axios";
-import { getDevContainerServerHostname, isDevContainer } from "../util-frontend";
+import { getResBaseURL } from "../util-frontend";
 
-const env = process.env.NODE_ENV || "production";
-
-// change the axios base url for development
-if (env === "development" && isDevContainer()) {
-    axios.defaults.baseURL = location.protocol + "//" + getDevContainerServerHostname();
-} else if (env === "development" || localStorage.dev === "dev") {
-    axios.defaults.baseURL = location.protocol + "//" + location.hostname + ":3001";
-}
+axios.defaults.baseURL = getResBaseURL();
 
 export default {
     data() {
@@ -42,14 +35,11 @@ export default {
 
         baseURL() {
             if (this.$root.info.primaryBaseURL) {
-                return this.$root.info.primaryBaseURL;
+                return this.$root.info.primaryBaseURL.replace(/\/+$/, "");
             }
 
-            if (env === "development" || localStorage.dev === "dev") {
-                return axios.defaults.baseURL;
-            } else {
-                return location.protocol + "//" + location.host;
-            }
+            const base = axios.defaults.baseURL;
+            return base.startsWith("http") ? base : location.origin + base;
         },
     },
 };

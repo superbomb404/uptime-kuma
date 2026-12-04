@@ -266,7 +266,7 @@ export default {
          * @returns {void}
          */
         autoGetPrimaryBaseURL() {
-            this.settings.primaryBaseURL = location.protocol + "//" + location.host;
+            this.settings.primaryBaseURL = location.origin + import.meta.env.BASE_URL.slice(0, -1);
         },
         /**
          * Test the chrome executable

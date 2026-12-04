@@ -6,9 +6,12 @@ self.addEventListener("install", function (event) {
 self.addEventListener("activate", function (event) {
     event.waitUntil(
         (async function () {
-            const cacheNames = await caches.keys();
-            for (const cacheName of cacheNames) {
-                await caches.delete(cacheName);
+            // The legacy caches are origin-wide. A subpath must leave other apps' caches alone.
+            if (new URL(self.registration.scope).pathname === "/") {
+                const cacheNames = await caches.keys();
+                for (const cacheName of cacheNames) {
+                    await caches.delete(cacheName);
+                }
             }
             await self.clients.claim();
         })()
